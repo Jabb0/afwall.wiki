@@ -1,4 +1,4 @@
-Welcome to the afwall_enhanced wiki!
+``Welcome to the afwall_enhanced wiki!
 This version of afwall+ contains a whitelist/blacklist firewall mode per app.
 
 Standard functionality (Normal AFWall+):
@@ -22,12 +22,12 @@ Note: "specific chain" needs to be adjusted. Not researched yet.
 
 Blacklist mode (ip):
 For every ip insert:
-iptables -A "specific chain" -d IP_TO_BLOCK --dport PORT_TO_BLOCK -m owner --uid-owner APP_USER_ID -j afwall-reject
+`iptables -A "specific chain" -d IP_TO_BLOCK --dport PORT_TO_BLOCK -m owner --uid-owner APP_USER_ID -j afwall-reject`
 NO GENERAL RULE
 
 Whitelist mode (ip):
-iptables -A "specific chain" -d IP_TO_ALLOW --dport PORT_TO_ALLOW -m owner --uid-owner APP_USER_ID -j RETURN
+`iptables -A "specific chain" -d IP_TO_ALLOW --dport PORT_TO_ALLOW -m owner --uid-owner APP_USER_ID -j RETURN`
 AND AS GENERAL RULE to block not whitelisted traffic
-iptables -A "specific chain" -m owner --uid-owner APP_USER_ID -j afwall-reject
+`iptables -A "specific chain" -m owner --uid-owner APP_USER_ID -j afwall-reject`
 
 
